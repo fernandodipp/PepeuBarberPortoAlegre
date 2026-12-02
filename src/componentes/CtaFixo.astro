@@ -1,0 +1,15 @@
+---
+// Botão fixo no rodapé da tela, só no celular.
+// Começa oculto; o movimento.ts mostra quando o topo sai da tela e esconde de novo
+// quando aparece qualquer elemento com data-esconde-cta (topo, onde fica e rodapé já têm botão).
+import BotaoAgendar from "./BotaoAgendar.astro";
+interface Props { texto: string }
+const { texto } = Astro.props;
+---
+<div
+  class="cta-fixo lg:hidden fixed inset-x-0 bottom-[max(14px,env(safe-area-inset-bottom))] z-40 px-4"
+  data-cta-fixo
+  data-oculto="true"
+>
+  <BotaoAgendar texto={texto} class="w-full" />
+</div>

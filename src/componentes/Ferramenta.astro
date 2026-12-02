@@ -1,0 +1,148 @@
+---
+// Ferramenta de barbeiro em SVG, com partes separadas para animar (decorativa: aria-hidden).
+// A animação roda quando o cartão pai (.tem-ferramenta) recebe hover/foco, e uma vez quando
+// entra na tela (barbearia.ts põe a classe .agir e tira no fim). Movimento reduzido: parada.
+// Luz de cima à esquerda: o brilho do metal fica no alto e a sombra embaixo, como no resto do site.
+import type { Ferramenta } from "../conteudo/site";
+
+interface Props {
+  nome: Ferramenta;
+  tamanho?: number;
+  class?: string;
+}
+const { nome, tamanho = 64, class: classe = "" } = Astro.props;
+const uid = `f-${nome}-${Math.random().toString(36).slice(2, 7)}`;
+---
+<svg
+  class:list={["ferramenta", `ferramenta-${nome}`, classe]}
+  data-ferramenta
+  viewBox="0 0 64 64"
+  width={tamanho}
+  height={tamanho}
+  aria-hidden="true"
+  focusable="false"
+>
+  <defs>
+    <linearGradient id={`${uid}-metal`} x1="0" y1="0" x2="0.35" y2="1">
+      <stop offset="0" stop-color="#FDFBF4" />
+      <stop offset="0.45" stop-color="#C9CCC1" />
+      <stop offset="1" stop-color="#8E9388" />
+    </linearGradient>
+    <linearGradient id={`${uid}-couro`} x1="0" y1="0" x2="0.3" y2="1">
+      <stop offset="0" stop-color="#B0683F" />
+      <stop offset="1" stop-color="#6E3A1F" />
+    </linearGradient>
+    <linearGradient id={`${uid}-verde`} x1="0" y1="0" x2="0.3" y2="1">
+      <stop offset="0" stop-color="#7EA383" />
+      <stop offset="1" stop-color="#3B573F" />
+    </linearGradient>
+  </defs>
+
+  {nome === "tesoura" && (
+    <g class="f-corpo">
+      <g class="f-lamina-a">
+        <path d="M27 30.6 L59 27 Q61.5 28.6 59.4 30.2 L29.5 34.2 Z" fill={`url(#${uid}-metal)`} />
+        <path d="M28.5 33 L18.5 39.5" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" />
+        <circle cx="13" cy="43" r="6.2" fill="none" stroke={`url(#${uid}-verde)`} stroke-width="3.4" />
+      </g>
+      <g class="f-lamina-b">
+        <path d="M27 33.4 L59 37 Q61.5 35.4 59.4 33.8 L29.5 29.8 Z" fill={`url(#${uid}-metal)`} />
+        <path d="M28.5 31 L18.5 24.5" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" />
+        <circle cx="13" cy="21" r="6.2" fill="none" stroke={`url(#${uid}-verde)`} stroke-width="3.4" />
+      </g>
+      <circle cx="28" cy="32" r="2.4" fill="currentColor" />
+    </g>
+  )}
+
+  {nome === "navalha" && (
+    <g class="f-corpo">
+      <g class="f-cabo">
+        <path d="M6 41 Q5 37 9 36.5 L37 35 Q40 35 40 38 L40 40 Q40 43 37 43 L9 44.5 Q6 44.5 6 41 Z" fill={`url(#${uid}-couro)`} />
+        <path d="M10 38.5 L35 37.3" stroke="#F2C98A" stroke-opacity=".45" stroke-width="1" stroke-linecap="round" />
+      </g>
+      <g class="f-lamina">
+        <path d="M36 36.5 L58 30 Q61.5 30.5 60 35 L57 40.5 Q56 42 53.5 42 L38 41 Q35.5 40.5 36 36.5 Z" fill={`url(#${uid}-metal)`} />
+        <path d="M39 37.8 L57.5 32.4" stroke="#FFFFFF" stroke-opacity=".85" stroke-width="1" stroke-linecap="round" />
+      </g>
+      <circle cx="38" cy="39" r="1.8" fill="currentColor" />
+    </g>
+  )}
+
+  {nome === "maquina" && (
+    <g class="f-corpo">
+      <path class="f-fio" d="M32 55 Q32 61 40 61 Q50 61 54 56" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+      <g class="f-vibra">
+        <rect x="20" y="16" width="24" height="41" rx="10" fill={`url(#${uid}-verde)`} />
+        <rect x="23.5" y="19" width="4" height="30" rx="2" fill="#FFFFFF" fill-opacity=".28" />
+        <circle cx="32" cy="42" r="3.2" fill="#F8F4E4" fill-opacity=".9" />
+        <path d="M19 9 H45 V17 H19 Z" fill={`url(#${uid}-metal)`} />
+        <path d="M21 9 V5 M25 9 V5 M29 9 V5 M33 9 V5 M37 9 V5 M41 9 V5" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+      </g>
+    </g>
+  )}
+
+  {nome === "pincel" && (
+    <g class="f-corpo">
+      <g class="f-espuma" fill="#FFFFFF" stroke="currentColor" stroke-opacity=".35" stroke-width="1">
+        <circle cx="21" cy="14" r="3" />
+        <circle cx="42" cy="10" r="2.3" />
+        <circle cx="33" cy="6" r="1.8" />
+      </g>
+      <g class="f-pincel">
+        <path d="M18 34 Q16 18 32 16 Q48 18 46 34 Z" fill="#F4EEDC" stroke="currentColor" stroke-opacity=".25" stroke-width="1" />
+        <path d="M22 30 Q22 22 30 20" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" fill="none" />
+        <path d="M20 34 H44 L42 39 H22 Z" fill={`url(#${uid}-metal)`} />
+        <path d="M23 39 H41 L39 56 Q32 59 25 56 Z" fill={`url(#${uid}-couro)`} />
+        <path d="M27 42 L27.6 53" stroke="#F2C98A" stroke-opacity=".5" stroke-width="1.4" stroke-linecap="round" />
+      </g>
+    </g>
+  )}
+
+  {nome === "pente" && (
+    <g class="f-corpo">
+      <g class="f-pente">
+        <path d="M6 22 Q6 18 10 18 H54 Q58 18 58 22 V27 H6 Z" fill={`url(#${uid}-couro)`} />
+        <path d="M9 21 H54" stroke="#F2C98A" stroke-opacity=".5" stroke-width="1.2" stroke-linecap="round" />
+        <path
+          d="M9 27 V44 M13 27 V44 M17 27 V44 M21 27 V44 M25 27 V44 M29 27 V44 M33 27 V40 M37 27 V40 M41 27 V40 M45 27 V40 M49 27 V40 M53 27 V40"
+          stroke={`url(#${uid}-couro)`}
+          stroke-width="2.4"
+          stroke-linecap="round"
+        />
+      </g>
+    </g>
+  )}
+
+  {nome === "borrifador" && (
+    <g class="f-corpo">
+      <g class="f-gotas" fill="#7EA383">
+        <circle cx="52" cy="14" r="1.6" />
+        <circle cx="56" cy="19" r="1.3" />
+        <circle cx="50" cy="20" r="1.1" />
+        <circle cx="58" cy="12" r="1" />
+        <circle cx="55" cy="25" r="1.2" />
+      </g>
+      <path d="M22 27 H38 V24 H22 Z" fill="currentColor" />
+      <path d="M18 12 H40 Q46 12 46 17 H26 Z" fill={`url(#${uid}-verde)`} />
+      <path class="f-gatilho" d="M27 17 Q25 23 21 25" stroke="currentColor" stroke-width="3" stroke-linecap="round" fill="none" />
+      <path d="M20 31 Q20 27 24 27 H36 Q40 27 40 31 V56 Q40 59 37 59 H23 Q20 59 20 56 Z" fill="#DCE5D3" stroke="currentColor" stroke-opacity=".3" stroke-width="1" />
+      <path d="M21 40 H39 V56 Q39 58 37 58 H23 Q21 58 21 56 Z" fill="#7EA383" fill-opacity=".55" />
+      <path d="M24 32 V52" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-opacity=".8" />
+    </g>
+  )}
+
+  {nome === "toalha" && (
+    <g class="f-corpo">
+      <g class="f-vapor" fill="none" stroke="currentColor" stroke-opacity=".45" stroke-width="2" stroke-linecap="round">
+        <path d="M24 22 Q20 17 24 12 Q28 7 24 3" />
+        <path d="M33 22 Q29 17 33 12 Q37 7 33 3" />
+        <path d="M42 22 Q38 17 42 12 Q46 7 42 3" />
+      </g>
+      <g class="f-toalha">
+        <path d="M10 34 Q10 27 17 27 H50 Q56 27 56 34 V44 Q56 51 49 51 H17 Q10 51 10 44 Z" fill="#FFFCF2" stroke="currentColor" stroke-opacity=".25" stroke-width="1" />
+        <path d="M10 40 Q10 33 17 33 Q24 33 24 40 Q24 46 18 46 Q14 46 14 41" fill="none" stroke={`url(#${uid}-couro)`} stroke-width="2" stroke-linecap="round" />
+        <path d="M30 31 V48 M36 31 V48" stroke="#5D8261" stroke-width="2" stroke-opacity=".6" />
+      </g>
+    </g>
+  )}
+</svg>

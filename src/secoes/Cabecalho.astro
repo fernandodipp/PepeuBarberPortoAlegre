@@ -1,0 +1,117 @@
+---
+import { caminho } from "../lib/caminho";
+// Menu de vidro sticky (receita premium).
+// - Página com hero: logo DEPOIS do <Hero>, FORA do <main> (assim o sticky vale até o fim da página).
+// - Página sem hero (privacidade, 404): no começo, sticky desde o início.
+// A sentinela avisa o movimento.ts quando o menu grudou (data-grudado="true").
+// Abaixo de 1024 px: botão "Menu" abre um painel de vidro com as seções (Esc ou toque fora fecha,
+// o foco vai para o primeiro link e volta ao botão). Sem JS o painel não abre, mas o botão Agendar segue.
+import BotaoAgendar from "../componentes/BotaoAgendar.astro";
+
+interface Props {
+  nome: string;
+  links: { href: string; texto: string }[];
+  textoBotao: string;
+}
+const { nome, links, textoBotao } = Astro.props;
+---
+<div data-sentinela-menu aria-hidden="true" class="h-px -mb-px"></div>
+<header data-menu data-grudado="false" class="menu sticky top-0 z-50 px-3 py-[10px]">
+  <nav
+    aria-label="Principal"
+    class="menu-nav vidro vidro-liquido mx-auto rounded-pill flex items-center justify-between gap-2 pl-5 pr-2"
+  >
+    <a href={caminho("/")} data-logo-topo class="logo-menu flex items-center min-h-11 rounded-pill" aria-label={`${nome}, início`}>
+      <img src={caminho("/marca.svg")} alt="" width="92" height="35" class="h-[35px] w-auto" />
+    </a>
+    {links.length > 0 && (
+      <ul class="hidden lg:flex items-center gap-0.5 text-[15px] font-semibold">
+        {links.map((l) => (
+          <li>
+            <a href={l.href} class="flex items-center min-h-11 px-3 rounded-pill hover:bg-glass-hover transition-colors">
+              {l.texto}
+            </a>
+          </li>
+        ))}
+      </ul>
+    )}
+    <div class="flex items-center gap-1.5">
+      <BotaoAgendar texto={textoBotao} estilo="escuro" class="menu-agendar min-h-11 px-5 text-[15px] shrink-0" />
+      {links.length > 0 && (
+        <button
+          type="button"
+          class="menu-abrir lg:hidden"
+          data-menu-abrir
+          aria-expanded="false"
+          aria-controls="menu-painel"
+        >
+          <span class="menu-abrir-icone" aria-hidden="true"><i></i><i></i></span>
+          <span class="menu-abrir-texto">Menu</span>
+        </button>
+      )}
+    </div>
+  </nav>
+  {/* Painel do celular: fora da barra de vidro (o vidro aninhado fica transparente), mas é um <nav> próprio */}
+  {links.length > 0 && (
+    <nav id="menu-painel" aria-label="Seções do site" class="menu-painel vidro lg:hidden" data-menu-painel hidden data-lenis-prevent>
+      <ul class="flex flex-col">
+        {links.map((l, i) => (
+          <li style={`--i:${i}`}>
+            <a href={l.href} class="menu-painel-link" data-menu-link>{l.texto}</a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  )}
+</header>
+
+<script>
+  // Menu do celular/tablet. Liga a cada página (ClientRouter) e limpa ao sair.
+  let sair: AbortController | null = null;
+  document.addEventListener("astro:page-load", () => {
+    sair?.abort();
+    sair = new AbortController();
+    const sinal = sair.signal;
+    const botao = document.querySelector<HTMLButtonElement>("[data-menu-abrir]");
+    const painel = document.querySelector<HTMLElement>("[data-menu-painel]");
+    if (!botao || !painel) return;
+    const aberto = () => botao.getAttribute("aria-expanded") === "true";
+    const abrir = () => {
+      painel.hidden = false;
+      requestAnimationFrame(() => painel.classList.add("aberto"));
+      botao.setAttribute("aria-expanded", "true");
+      painel.querySelector<HTMLElement>("a")?.focus({ preventScroll: true });
+    };
+    const fechar = (devolverFoco = true) => {
+      if (!aberto()) return;
+      painel.classList.remove("aberto");
+      botao.setAttribute("aria-expanded", "false");
+      setTimeout(() => { if (!aberto()) painel.hidden = true; }, 260);
+      if (devolverFoco) botao.focus({ preventScroll: true });
+    };
+    botao.addEventListener("click", () => (aberto() ? fechar() : abrir()), { signal: sinal });
+    painel.querySelectorAll("[data-menu-link]").forEach((a) =>
+      a.addEventListener("click", () => fechar(false), { signal: sinal })
+    );
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") fechar(); }, { signal: sinal });
+    document.addEventListener("pointerdown", (e) => {
+      const alvo = e.target as Node;
+      if (aberto() && !painel.contains(alvo) && !botao.contains(alvo)) fechar(false);
+    }, { signal: sinal });
+    // Foco preso no painel: Tab no último link volta para o botão, Shift+Tab no botão vai ao último link
+    painel.addEventListener("keydown", (e) => {
+      if (e.key !== "Tab") return;
+      const links = painel.querySelectorAll<HTMLElement>("a");
+      if (!e.shiftKey && document.activeElement === links[links.length - 1]) { e.preventDefault(); botao.focus(); }
+    }, { signal: sinal });
+    botao.addEventListener("keydown", (e) => {
+      if (e.key === "Tab" && e.shiftKey && aberto()) {
+        const links = painel.querySelectorAll<HTMLElement>("a");
+        e.preventDefault();
+        links[links.length - 1]?.focus();
+      }
+    }, { signal: sinal });
+    matchMedia("(min-width: 1024px)").addEventListener("change", (m) => { if (m.matches) fechar(false); }, { signal: sinal });
+  });
+  document.addEventListener("astro:before-swap", () => sair?.abort());
+</script>

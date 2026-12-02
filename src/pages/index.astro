@@ -1,0 +1,37 @@
+---
+// Página inicial da Pepeu Barber. Só monta as seções; o conteúdo vem de src/conteudo/site.ts.
+// Receita premium: hero em tela cheia, menu logo DEPOIS dela (gruda no topo ao rolar),
+// seções sem divisória (fluem por manchas de luz).
+import Base from "../layouts/Base.astro";
+import { SITE, linksDoMenu } from "../conteudo/site";
+import { transicaoPagina } from "../lib/transicao";
+import Cabecalho from "../secoes/Cabecalho.astro";
+import Hero from "../secoes/Hero.astro";
+import Servicos from "../secoes/Servicos.astro";
+import Trilha from "../secoes/Trilha.astro";
+import Equipe from "../secoes/Equipe.astro";
+import Galeria from "../secoes/Galeria.astro";
+import Avaliacoes from "../secoes/Avaliacoes.astro";
+import Faq from "../secoes/Faq.astro";
+import CtaFinal from "../secoes/CtaFinal.astro";
+import Contato from "../secoes/Contato.astro";
+import Rodape from "../secoes/Rodape.astro";
+import CtaFixo from "../componentes/CtaFixo.astro";
+---
+<Base titulo={SITE.seo.titulo} descricao={SITE.seo.descricao} faq={SITE.faq.itens}>
+  {/* Hero e menu ficam FORA do <main>: assim o menu sticky acompanha a página até o rodapé */}
+  <Hero hero={SITE.hero} />
+  <Cabecalho nome={SITE.prestador.nome} links={linksDoMenu(SITE)} textoBotao={SITE.cabecalho.botao} />
+  <main id="conteudo" transition:animate={transicaoPagina}>
+    <Servicos secao={SITE.servicos} />
+    <Trilha secao={SITE.trilha} />
+    <Avaliacoes dados={SITE.avaliacoes} />
+    <Equipe secao={SITE.equipe} />
+    <Galeria secao={SITE.galeria} />
+    <Faq secao={SITE.faq} />
+    <CtaFinal cta={SITE.ctaFinal} />
+    <Contato contato={SITE.contato} />
+  </main>
+  <Rodape prestador={SITE.prestador} textos={SITE.rodape} />
+  <CtaFixo texto={SITE.ctaFixo} />
+</Base>

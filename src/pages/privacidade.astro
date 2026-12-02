@@ -1,0 +1,45 @@
+---
+import { caminho } from "../lib/caminho";
+// PENDENTE: o TEXTO desta política depende de revisão jurídica no Projeto (escritório).
+// Aqui fica só a estrutura. NÃO escreva texto jurídico neste arquivo por conta própria.
+// A página fica com noindex até o texto final entrar (remova o noindex junto com o da home, nos portões).
+import Base from "../layouts/Base.astro";
+import { SITE, linksDoMenu } from "../conteudo/site";
+import Cabecalho from "../secoes/Cabecalho.astro";
+import Rodape from "../secoes/Rodape.astro";
+import { transicaoPagina } from "../lib/transicao";
+
+const { prestador } = SITE;
+
+// Tópicos que a revisão jurídica costuma cobrir. Os títulos são só um roteiro; o texto vem do Projeto.
+const topicos = [
+  "Quem é o responsável pelos dados",
+  "Quais dados o site recebe",
+  "Para que os dados são usados",
+  "Com quem os dados são compartilhados",
+  "Cookies e ferramentas de terceiros",
+  "Seus direitos (LGPD)",
+  "Como falar com o responsável",
+];
+---
+<Base titulo={`Política de privacidade | ${prestador.nome}`} descricao={`Política de privacidade do site de ${prestador.nome}.`} noindex>
+  <Cabecalho nome={prestador.nome} links={linksDoMenu(SITE)} textoBotao={SITE.cabecalho.botao} />
+  {/* Página sem hero: o menu vem antes do <main> e fica sticky desde o topo */}
+  <main id="conteudo" class="px-6 pt-10 pb-20 md:pt-14" transition:animate={transicaoPagina}>
+    <article class="mx-auto max-w-2xl flex flex-col gap-6">
+      <h1 class="text-[36px] md:text-[44px]">Política de privacidade</h1>
+      <p class="ceramica rounded-card p-4 text-[15px]">
+        <strong>PENDENTE:</strong> texto em revisão jurídica. Esta página será preenchida antes da publicação do site.
+      </p>
+      {topicos.map((t) => (
+        <section class="flex flex-col gap-2">
+          <h2 class="text-[22px] md:text-[26px]">{t}</h2>
+          <Fragment set:html="<!-- PENDENTE: texto da revisão jurídica -->" />
+          <p class="text-text-muted">PENDENTE.</p>
+        </section>
+      ))}
+      <a href={caminho("/")} class="underline underline-offset-4 min-h-11 inline-flex items-center self-start">Voltar ao início</a>
+    </article>
+  </main>
+  <Rodape prestador={prestador} textos={SITE.rodape} />
+</Base>

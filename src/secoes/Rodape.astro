@@ -1,0 +1,71 @@
+---
+import { linkWhatsApp } from "../lib/whatsapp";
+import { caminho } from "../lib/caminho";
+// Rodapé. ORDEM FIXA (não mude):
+//   1. Dados legais: nome ou razão social, CNPJ, endereço, política de privacidade
+//   2. Contato (Booksy, Instagram, mapa)
+//   3. Crédito do desenvolvedor (skill creditos-desenvolvedor)
+//   4. Decoração: emblema com tesoura e navalha cruzadas e o logo claro, por último
+// Campo vazio vira <!-- PENDENTE --> no HTML. Nenhum dado legal é animado.
+import { SITE, type Prestador } from "../conteudo/site";
+import Emblema from "../componentes/Emblema.astro";
+
+interface Props {
+  prestador: Prestador;
+  textos: { textoPrivacidade: string; rotuloContato: string; rotuloCnpj: string; lema: string };
+}
+const { prestador, textos } = Astro.props;
+const ano = new Date().getFullYear();
+const pendente = (campo: string) => `<!-- PENDENTE: ${campo} (revisão jurídica no Projeto) -->`;
+const link = "inline-flex items-center min-h-11 underline underline-offset-4 text-text-inverse";
+---
+<footer class="rodape-obsidiana text-text-inverse px-6 pt-40 pb-[max(2.5rem,env(safe-area-inset-bottom))] md:pt-48" data-esconde-cta>
+  <div class="mx-auto max-w-5xl grid gap-8 md:grid-cols-2 text-[14px] leading-relaxed">
+    <!-- 1. Dados legais -->
+    <div class="flex flex-col gap-1 text-text-inverse-muted min-w-0">
+      <p class="font-display font-semibold text-[17px] text-text-inverse break-words">
+        © {ano} {prestador.razaoSocial || prestador.nome}
+      </p>
+      {!prestador.razaoSocial && <Fragment set:html={pendente("razão social")} />}
+      {prestador.razaoSocial && prestador.razaoSocial !== prestador.nome && <p>{prestador.nome}</p>}
+      {prestador.cnpj ? <p>{textos.rotuloCnpj} {prestador.cnpj}</p> : <Fragment set:html={pendente("CNPJ")} />}
+      {prestador.endereco && <p class="break-words">{prestador.endereco}</p>}
+      <p>
+        <a href={caminho("/privacidade/")} class={link}>{textos.textoPrivacidade}</a>
+      </p>
+    </div>
+
+    <!-- 2. Contato -->
+    <div class="flex flex-col gap-1 text-text-inverse-muted md:items-end md:text-right min-w-0">
+      <p class="font-display font-semibold text-[17px] text-text-inverse">{textos.rotuloContato}</p>
+      <p>{prestador.regiao}</p>
+      <ul class="flex flex-wrap gap-x-5 md:justify-end">
+        <li><a href={SITE.agendamento.url} target="_blank" rel="noopener" class={link}>Booksy<span class="sr-only"> (abre em nova aba)</span></a></li>
+        {prestador.whatsapp && (
+          <li><a href={linkWhatsApp(prestador.whatsapp, "Olá! Vim pelo site da Pepeu Barber.")} target="_blank" rel="noopener" class={link}>WhatsApp<span class="sr-only"> (abre em nova aba)</span></a></li>
+        )}
+        {prestador.instagram && (
+          <li><a href={prestador.instagram} target="_blank" rel="noopener" class={link}>Instagram<span class="sr-only"> (abre em nova aba)</span></a></li>
+        )}
+        <li><a href={SITE.contato.mapa.url} target="_blank" rel="noopener" class={link}>Google Maps<span class="sr-only"> (abre em nova aba)</span></a></li>
+      </ul>
+      {!prestador.whatsapp && <Fragment set:html="<!-- PENDENTE: número do WhatsApp (não é público) -->" />}
+    </div>
+  </div>
+
+  <!-- 3. Crédito do desenvolvedor -->
+  <p class="mx-auto max-w-5xl mt-10 text-[12px] text-center text-text-inverse-muted">
+    <a
+      class="credito-dev inline-flex items-center min-h-11 opacity-75 hover:opacity-100 hover:underline focus-visible:opacity-100 focus-visible:underline underline-offset-2 transition-opacity motion-reduce:transition-none"
+      href="https://fernandodipp.pages.dev/"
+      target="_blank"
+      rel="noopener"
+    >Desenvolvido por Fernando Dipp<span class="sr-only"> (abre em nova aba)</span></a>
+  </p>
+
+  <!-- 4. Decoração -->
+  <div class="mx-auto max-w-5xl mt-6 flex flex-col items-center gap-6 overflow-hidden" aria-hidden="true">
+    <Emblema lema={textos.lema} />
+    <img src={caminho("/marca-clara.svg")} alt="" width="260" height="99" class="w-[min(260px,70vw)] h-auto opacity-[0.14]" loading="lazy" />
+  </div>
+</footer>

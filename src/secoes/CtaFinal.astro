@@ -1,0 +1,39 @@
+---
+// Chamada final em obsidiana verde-garrafa (reflexo e luz que segue o cursor).
+// À direita, uma cadeira de barbeiro em traço fino que reclina devagar quando o bloco entra na tela.
+import type { CtaFinal } from "../conteudo/site";
+import BotaoAgendar from "../componentes/BotaoAgendar.astro";
+
+interface Props { cta: CtaFinal }
+const { cta } = Astro.props;
+---
+<section aria-labelledby="cta-final-titulo" class="ambiente px-6 py-14 md:py-20" data-revela>
+  <div data-inclina class="obsidiana cta-final mx-auto max-w-5xl rounded-feature text-text-inverse px-6 py-12 md:px-14 md:py-16 grid gap-8 md:grid-cols-[1.4fr_1fr] md:items-center">
+    <div class="flex flex-col items-center text-center md:items-start md:text-left gap-5">
+      <h2 id="cta-final-titulo" data-revela-item class="text-text-inverse max-w-[16ch]">{cta.titulo}</h2>
+      <p data-revela-item class="text-text-inverse-muted text-[17px]">{cta.texto}</p>
+      <div data-revela-item class="flex flex-col items-center md:items-start gap-3 w-full">
+        <BotaoAgendar texto={cta.botao} estilo="claro" class="w-full sm:w-auto" />
+        <p class="text-[14px] text-text-inverse-muted">{cta.notaReceio}</p>
+      </div>
+    </div>
+    <svg class="cadeira hidden md:block" data-cadeira viewBox="0 0 220 240" aria-hidden="true" focusable="false">
+      <g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+        <ellipse cx="110" cy="226" rx="58" ry="8" class="cadeira-sombra" />
+        <path d="M110 218 V186 M78 222 H142" />
+        <path d="M96 186 H124 V176 H96 Z" />
+        <g class="cadeira-assento">
+          <path d="M58 150 Q58 136 72 136 H150 Q164 136 164 150 V160 Q164 170 154 170 H68 Q58 170 58 160 Z" class="cadeira-couro" />
+          <path d="M150 140 L178 128 Q186 126 186 134 V140" />
+          <path d="M70 170 L64 196 Q62 204 70 204 H92" />
+          <g class="cadeira-encosto">
+            <path d="M66 138 L54 64 Q52 50 66 48 H96 Q110 48 108 62 L100 138" class="cadeira-couro" />
+            <path d="M62 44 Q62 26 82 26 Q100 26 100 44" />
+            <path d="M66 70 H98 M68 92 H100 M70 114 H101" stroke-opacity=".45" />
+          </g>
+          <path d="M44 132 H76 M146 132 H176" />
+        </g>
+      </g>
+    </svg>
+  </div>
+</section>

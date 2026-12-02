@@ -1,0 +1,56 @@
+---
+// Serviços e preços, como uma tabela de barbearia moderna.
+// Desktop: coluna da esquerda fixa (título + poste girando), cartões à direita.
+// O mais pedido (destaque) vira bloco de obsidiana largo; os outros são cerâmica.
+// Cada cartão tem a sua ferramenta animada (tesoura corta, navalha abre, máquina vibra...)
+// que age no hover/foco e uma vez ao entrar na tela. O cartão inteiro leva ao Booksy.
+import { SITE, type Secao, type Servico } from "../conteudo/site";
+import TituloSecao from "../componentes/TituloSecao.astro";
+import Ferramenta from "../componentes/Ferramenta.astro";
+import Poste from "../componentes/Poste.astro";
+
+interface Props { secao: Secao<Servico> }
+const { secao } = Astro.props;
+const url = SITE.agendamento.url;
+---
+{secao.itens.length > 0 && (
+  <section id={secao.id} aria-labelledby={`${secao.id}-titulo`} class="ambiente ambiente-2 px-6 py-16 md:py-28" data-revela>
+    <div class="mx-auto max-w-6xl grid gap-10 lg:grid-cols-[0.8fr_1.6fr] lg:gap-16">
+      <div class="lg:sticky lg:top-28 lg:self-start flex flex-col gap-8">
+        <TituloSecao titulo={secao.titulo} sobretitulo={secao.sobretitulo} intro={secao.intro} idTitulo={`${secao.id}-titulo`} />
+        <Poste class="hidden lg:flex" />
+      </div>
+
+      <ul class="servicos-grade profundo">
+        {secao.itens.map((s) => (
+          <li data-onda={s.destaque ? undefined : ""} class:list={["servico-item", s.destaque && "servico-destaque"]}>
+            <a
+              href={url}
+              target="_blank"
+              rel="noopener"
+              data-inclina
+              class:list={[
+                "servico tem-ferramenta elevavel rounded-card",
+                s.destaque ? "obsidiana text-text-inverse" : "ceramica",
+              ]}
+            >
+              <span class:list={["servico-icone camada-z", s.destaque ? "servico-icone-escuro" : "ladrilho"]}>
+                <Ferramenta nome={s.ferramenta} tamanho={s.destaque ? 76 : 56} />
+              </span>
+              <span class="servico-corpo">
+                {s.destaque && <span class="servico-selo">Mais pedido</span>}
+                <span class="servico-titulo">{s.titulo}</span>
+                <span class:list={["servico-texto", s.destaque ? "text-text-inverse-muted" : "text-text-muted"]}>{s.texto}</span>
+              </span>
+              <span class="servico-preco">
+                <strong class:list={[s.destaque ? "text-cobre" : "text-couro"]}>{s.preco}</strong>
+                <span class:list={[s.destaque ? "text-text-inverse-muted" : "text-text-muted"]}>{s.duracao}</span>
+              </span>
+              <span class="sr-only">Agendar {s.titulo} no Booksy (abre em nova aba)</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+)}

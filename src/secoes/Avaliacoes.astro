@@ -1,0 +1,65 @@
+---
+// Provas sociais REAIS: nota de cada plataforma (Booksy, Google, Instagram) e comentários
+// de clientes copiados sem edição, com nome abreviado, plataforma e data.
+// Placar: os números contam até o total quando entram na tela; as estrelas acendem uma a uma.
+// Comentários em colunas (mosaico), cartões de cerâmica com leve inclinação.
+// Sem JS ou com movimento reduzido: números finais, estrelas acesas, tudo parado.
+import type { Avaliacoes } from "../conteudo/site";
+import Estrelas from "../componentes/Estrelas.astro";
+import TituloSecao from "../componentes/TituloSecao.astro";
+
+interface Props { dados: Avaliacoes }
+const { dados } = Astro.props;
+const GIROS = [-1.2, 0.8, -0.6, 1.1, -0.9, 0.7];
+---
+{dados.depoimentos.length > 0 && (
+  <section id={dados.id} aria-labelledby={`${dados.id}-titulo`} class="ambiente ambiente-1 px-6 py-16 md:py-28" data-revela>
+    <div class="mx-auto max-w-6xl">
+      <TituloSecao titulo={dados.titulo} sobretitulo={dados.sobretitulo} intro={dados.intro} idTitulo={`${dados.id}-titulo`} centralizado />
+
+      <ul class="placares mt-10 md:mt-14 profundo">
+        {dados.notas.map((n) => (
+          <li data-onda class="flex">
+            <a href={n.link} target="_blank" rel="noopener" data-inclina class="placar ceramica rounded-feature">
+              <span class="placar-plataforma">{n.plataforma}</span>
+              <span class="placar-linha">
+                {n.nota ? (
+                  <span class="placar-nota" aria-hidden="true">{n.nota}</span>
+                ) : (
+                  <span class="placar-nota" data-conta={n.total} aria-hidden="true">{n.total}</span>
+                )}
+                {n.nota && <span class="placar-total" data-conta={n.total} aria-hidden="true">{n.total}</span>}
+              </span>
+              {n.nota ? <Estrelas tamanho={20} /> : <span class="placar-sem-nota" aria-hidden="true">@pepeubarber</span>}
+              <span class="placar-rotulo">{n.rotulo}</span>
+              <span class="sr-only">
+                {n.nota ? `Nota ${n.nota} de 5 em ${n.total} ${n.rotulo}, no ${n.plataforma}` : `${n.total} ${n.rotulo}, no ${n.plataforma}`} (abre em nova aba)
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
+
+      <ul class="depoimentos mt-12 md:mt-16">
+        {dados.depoimentos.map((d, i) => (
+          <li data-onda class="depoimento-item">
+            <figure class="depoimento ceramica rounded-card" style={`--giro:${GIROS[i % GIROS.length]}deg`}>
+              <span class="depoimento-aspas" aria-hidden="true">“</span>
+              <blockquote class="depoimento-texto"><p>{d.texto}</p></blockquote>
+              <figcaption class="depoimento-rodape">
+                <span class="flex flex-col gap-1">
+                  <span class="font-bold text-text">{d.nome}</span>
+                  <span class="text-[13px] text-text-muted">{d.servico && <span>{d.servico} · </span>}<span class="depoimento-data">{d.quando}</span></span>
+                </span>
+                <span class="flex flex-col items-end gap-1.5">
+                  <span class:list={["selo-plataforma", `selo-${d.plataforma.toLowerCase()}`]}>{d.plataforma}</span>
+                  {d.estrelas && <Estrelas tamanho={13} rotulo={`${d.estrelas} estrelas`} />}
+                </span>
+              </figcaption>
+            </figure>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+)}

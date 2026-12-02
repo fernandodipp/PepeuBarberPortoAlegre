@@ -1,0 +1,54 @@
+---
+// Topo em tela cheia, centralizado, numa coluna (receita premium).
+// Neste projeto o logo fica em 2D (pedido do Fernando): o letreiro entra com mola e o bigode
+// cai por cima e assenta. Ao passar o mouse no logo, só o bigode balança. Os TEXTOS não reagem ao mouse.
+// Ao lado do selo, tesoura e navalha pequenas fazem um corte quando a página abre.
+// O menu (Cabecalho) vem logo depois desta seção e gruda no topo ao rolar.
+import { SITE, type Hero } from "../conteudo/site";
+import BotaoAgendar from "../componentes/BotaoAgendar.astro";
+import Logo from "../componentes/Logo.astro";
+import Ferramenta from "../componentes/Ferramenta.astro";
+import Estrelas from "../componentes/Estrelas.astro";
+
+interface Props { hero: Hero; id?: string }
+const { hero, id = "inicio" } = Astro.props;
+---
+<section
+  id={id}
+  aria-labelledby={`${id}-titulo`}
+  data-esconde-cta
+  data-heroi-secao
+  class="heroi heroi-barbearia ambiente ambiente-1 relative px-6 pt-10 pb-12 md:pt-12"
+>
+  <div class="relative z-[1] mx-auto w-full max-w-5xl flex flex-col items-center text-center gap-6 md:gap-7">
+    <div data-heroi="logo" data-heroi-camada="logo" class="logo-heroi">
+      <Logo tamanho={460} class="logo-plano" rotulo={`Logo ${SITE.prestador.nome}`} />
+    </div>
+
+    <div class="flex flex-col items-center gap-5">
+      <p data-heroi="selo" class="selo-heroi tem-ferramenta">
+        <Ferramenta nome="tesoura" tamanho={34} class="selo-ferramenta" />
+        <span>{hero.selo}</span>
+        <Ferramenta nome="navalha" tamanho={34} class="selo-ferramenta" />
+      </p>
+      <h1 id={`${id}-titulo`} data-heroi="titulo" class="titulo-heroi max-w-[16ch]">{hero.titulo}</h1>
+      <div data-heroi-camada="texto" class="flex flex-col gap-6 items-center">
+        <p data-heroi="sub" class="entra entra-1 text-[18px] md:text-[19px] text-text-muted max-w-[46ch]">
+          {hero.subtitulo}
+        </p>
+        <div class="entra entra-2 flex flex-col gap-3 w-full sm:w-auto sm:flex-row sm:justify-center">
+          <span data-heroi="botao" class="flex">
+            <BotaoAgendar texto={hero.cta} class="w-full sm:w-auto" />
+          </span>
+          <span data-heroi="botao" class="flex">
+            <a href={hero.cta2.href} class="botao botao-contorno vidro w-full sm:w-auto">{hero.cta2.texto}</a>
+          </span>
+        </div>
+        <p data-heroi="nota" class="entra entra-2 inline-flex items-center gap-2.5 text-[14px] text-text-muted">
+          <Estrelas tamanho={16} />
+          <span>{hero.notaCta}</span>
+        </p>
+      </div>
+    </div>
+  </div>
+</section>

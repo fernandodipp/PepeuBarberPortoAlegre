@@ -1,0 +1,22 @@
+---
+// Título de seção: sobretítulo em caixa alta (Bebas, como o "SINCE 2020" do logo),
+// título e texto de abertura, já marcados para a revelação ao rolar (data-revela-item).
+interface Props {
+  titulo: string;
+  sobretitulo?: string;
+  intro?: string;
+  idTitulo: string;
+  centralizado?: boolean;
+  escuro?: boolean;
+}
+const { titulo, sobretitulo, intro, idTitulo, centralizado = false, escuro = false } = Astro.props;
+---
+<div class:list={["flex flex-col gap-3", centralizado && "items-center text-center"]}>
+  {sobretitulo && (
+    <p data-revela-item class:list={["sobretitulo", escuro && "text-cobre"]}>{sobretitulo}</p>
+  )}
+  <h2 id={idTitulo} data-revela-item class:list={["max-w-[20ch]", escuro && "text-text-inverse"]}>{titulo}</h2>
+  {intro && (
+    <p data-revela-item class:list={["max-w-[52ch] text-[17px]", escuro ? "text-text-inverse-muted" : "text-text-muted"]}>{intro}</p>
+  )}
+</div>

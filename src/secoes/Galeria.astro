@@ -1,0 +1,41 @@
+---
+// Galeria de cortes e do espaço: grade em mosaico, fotos em cerâmica com leve rotação,
+// que endireitam e aproximam no hover. Legenda em vidro. Fotos publicadas pela própria barbearia.
+// Celular: carrossel horizontal com encaixe (scroll-snap), sem JS.
+import { Image } from "astro:assets";
+import { SITE, type Secao, type FotoGaleria } from "../conteudo/site";
+import TituloSecao from "../componentes/TituloSecao.astro";
+
+interface Props { secao: Secao<FotoGaleria> }
+const { secao } = Astro.props;
+const GIROS = [-1.6, 1.2, -0.8, 1.4, -1.2, 0.9];
+---
+{secao.itens.length > 0 && (
+  <section id={secao.id} aria-labelledby={`${secao.id}-titulo`} class="ambiente ambiente-5 py-16 md:py-28" data-revela>
+    <div class="mx-auto max-w-6xl px-6 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+      <TituloSecao titulo={secao.titulo} sobretitulo={secao.sobretitulo} intro={secao.intro} idTitulo={`${secao.id}-titulo`} />
+      {SITE.prestador.instagram && (
+        <a data-revela-item href={SITE.prestador.instagram} target="_blank" rel="noopener" class="link-seta shrink-0">
+          Mais no Instagram<span aria-hidden="true">→</span><span class="sr-only"> (abre em nova aba)</span>
+        </a>
+      )}
+    </div>
+    <ul class="galeria mt-10 md:mt-14 profundo" tabindex="0" aria-label="Galeria de fotos">
+      {secao.itens.map((f, i) => (
+        <li data-onda class:list={["galeria-item", `galeria-${f.formato}`]} style={`--giro:${GIROS[i % GIROS.length]}deg`}>
+          <figure class="galeria-moldura ceramica">
+            <Image
+              src={f.src}
+              alt={f.alt}
+              widths={[360, 560, 820]}
+              sizes={f.formato === "larga" ? "(min-width: 768px) 46vw, 82vw" : "(min-width: 768px) 24vw, 70vw"}
+              class="galeria-foto"
+              loading="lazy"
+            />
+            <figcaption class="galeria-legenda vidro">{f.legenda}</figcaption>
+          </figure>
+        </li>
+      ))}
+    </ul>
+  </section>
+)}

@@ -1,0 +1,18 @@
+---
+// Botão de agendamento. A Pepeu Barber agenda pelo Booksy (não há WhatsApp público):
+// o botão é um link comum que abre o Booksy em nova aba. Funciona sem JavaScript.
+import { SITE } from "../conteudo/site";
+
+interface Props {
+  texto?: string;
+  estilo?: "principal" | "contorno" | "claro" | "escuro";
+  class?: string;
+}
+const { texto = SITE.agendamento.rotulo, estilo = "principal", class: classe = "" } = Astro.props;
+---
+<a
+  href={SITE.agendamento.url}
+  target="_blank"
+  rel="noopener"
+  class:list={["botao", `botao-${estilo}`, estilo === "contorno" && "vidro", classe]}
+>{texto}<span class="sr-only"> (abre o Booksy em nova aba)</span></a>

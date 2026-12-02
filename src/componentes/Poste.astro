@@ -1,0 +1,12 @@
+---
+// Poste de barbearia: cilindro de vidro com faixas nas cores do logo (verde, creme e marrom).
+// As faixas sobem girando (background-position); a rolagem dá um empurrão extra (barbearia.ts).
+// Tampas de metal com brilho no alto (luz de cima à esquerda). Decorativo.
+interface Props { class?: string }
+const { class: classe = "" } = Astro.props;
+---
+<div class:list={["poste", classe]} aria-hidden="true">
+  <span class="poste-tampa poste-tampa-topo"></span>
+  <span class="poste-tubo"><span class="poste-faixas"></span></span>
+  <span class="poste-tampa poste-tampa-base"></span>
+</div>

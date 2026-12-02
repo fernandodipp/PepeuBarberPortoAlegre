@@ -1,0 +1,17 @@
+---
+// Emblema do rodapé: tesoura e navalha cruzadas dentro de um selo redondo com o lema.
+// Decorativo. A tesoura corta uma vez quando o emblema entra na tela.
+import Ferramenta from "./Ferramenta.astro";
+interface Props { lema: string; class?: string }
+const { lema, class: classe = "" } = Astro.props;
+---
+<div class:list={["emblema tem-ferramenta", classe]} aria-hidden="true">
+  <svg class="emblema-anel" viewBox="0 0 200 200">
+    <defs><path id="emblema-arco" d="M100 100 m-78 0 a78 78 0 1 1 156 0 a78 78 0 1 1 -156 0" /></defs>
+    <text><textPath href="#emblema-arco" startOffset="0">{`${lema} · desde 2020 · `}</textPath></text>
+  </svg>
+  <span class="emblema-cruz">
+    <Ferramenta nome="tesoura" tamanho={86} class="emblema-a" />
+    <Ferramenta nome="navalha" tamanho={86} class="emblema-b" />
+  </span>
+</div>

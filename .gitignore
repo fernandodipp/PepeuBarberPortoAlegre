@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.astro/
+.env
+.env.*
+
+# imagens originais baixadas (Booksy/Instagram): só para trabalho local, não vão para o repositório público
+_fontes/
+.playwright-mcp/
+
+# notas internas do projeto (pendências, jurídico): ficam fora do repositório público (decisão do Fernando, 2026-12-02)
+RELATORIO.md

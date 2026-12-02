@@ -1,0 +1,93 @@
+---
+// "Parede da casa": alusão à decoração real da barbearia (visita do Fernando, 2026-12-02):
+// skates pendurados (toque urbano) e um quadro com camisa de futebol (toque regional, Gre-Nal).
+// Nada de cores, escudos ou marcas de clube: tudo nas cores do logo.
+// - Camisa "mista": metade listrada, metade lisa (as duas torcidas na mesma camisa), número 20 = desde 2020.
+// - Dois shapes pendurados em pinos que balançam com mola quando entram na tela e no hover.
+// Decorativo: aria-hidden. Com movimento reduzido fica tudo parado.
+import favicon from "../../public/favicon.svg?raw";
+
+// Reaproveita o bigode do favicon (já vetorizado do logo)
+const bigode = favicon.match(/<path[^>]*d="([^"]+)"/)?.[1] ?? "";
+const vbBigode = favicon.match(/viewBox="([^"]+)"/)?.[1] ?? "0 0 100 100";
+
+interface Props { lado: "camisa" | "skates"; class?: string }
+const { lado, class: classe = "" } = Astro.props;
+---
+{lado === "camisa" ? (
+  <div class:list={["parede-quadro", classe]} aria-hidden="true" data-pendura>
+    <span class="parede-prego"></span>
+    <span class="quadro-moldura ceramica">
+      <svg viewBox="0 0 200 230" class="quadro-camisa">
+        <defs>
+          <clipPath id="camisa-forma">
+            <path d="M62 18 L86 10 Q100 24 114 10 L138 18 L186 48 L166 86 L146 76 L146 222 L54 222 L54 76 L34 86 L14 48 Z" />
+          </clipPath>
+          <pattern id="camisa-listras" width="24" height="10" patternUnits="userSpaceOnUse">
+            <rect width="8" height="10" fill="var(--color-accent)" />
+            <rect x="8" width="8" height="10" fill="var(--color-primary)" />
+            <rect x="16" width="8" height="10" fill="#FFFCF2" />
+          </pattern>
+        </defs>
+        <g clip-path="url(#camisa-forma)">
+          <rect x="0" y="0" width="100" height="230" fill="url(#camisa-listras)" />
+          <rect x="100" y="0" width="100" height="230" fill="var(--color-couro)" />
+          <rect x="0" y="0" width="200" height="230" fill="url(#camisa-sombra)" />
+        </g>
+        <linearGradient id="camisa-sombra" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#fff" stop-opacity=".18" />
+          <stop offset=".6" stop-color="#000" stop-opacity="0" />
+          <stop offset="1" stop-color="#000" stop-opacity=".22" />
+        </linearGradient>
+        <path d="M86 10 Q100 24 114 10" fill="none" stroke="#FFFCF2" stroke-width="5" stroke-linecap="round" />
+        <text x="100" y="92" text-anchor="middle" class="camisa-nome">PEPEU</text>
+        <text x="100" y="170" text-anchor="middle" class="camisa-numero">20</text>
+      </svg>
+    </span>
+  </div>
+) : (
+  <div class:list={["parede-skates", classe]} aria-hidden="true">
+    {[0, 1].map((i) => (
+      <span class:list={["skate", `skate-${i}`]} data-pendura style={`--atraso:${i * 0.14}s`}>
+        <span class="parede-prego"></span>
+        <svg viewBox="0 0 80 280" class="skate-svg">
+          <defs>
+            <clipPath id={`shape-${i}`}><rect x="10" y="8" width="60" height="264" rx="30" /></clipPath>
+          </defs>
+          <g clip-path={`url(#shape-${i})`}>
+            {i === 0 ? (
+              <>
+                <rect x="0" y="0" width="80" height="280" fill="var(--color-accent)" />
+                <rect x="0" y="0" width="80" height="280" fill={`url(#skate-luz-${i})`} />
+                <svg x="16" y="104" width="48" height="48" viewBox={vbBigode}><path d={bigode} fill="#F8F4E4" /></svg>
+                <text x="40" y="196" text-anchor="middle" class="skate-texto" fill="#F8F4E4">SINCE</text>
+                <text x="40" y="214" text-anchor="middle" class="skate-texto" fill="#F8F4E4">2020</text>
+              </>
+            ) : (
+              <>
+                <rect x="0" y="0" width="80" height="280" fill="#FFFCF2" />
+                {[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((k) => (
+                  <rect x="-40" y={k * 30 - 20} width="160" height="11" fill={k % 2 ? "var(--color-couro)" : "var(--color-accent)"} transform={`rotate(-30 40 ${k * 30 - 14})`} />
+                ))}
+                <rect x="0" y="0" width="80" height="280" fill={`url(#skate-luz-${i})`} />
+              </>
+            )}
+          </g>
+          {/* eixos e rodas (vista de baixo do shape) */}
+          {[52, 228].map((y) => (
+            <g>
+              <rect x="20" y={y - 4} width="40" height="8" rx="3" fill="#C9C3B2" />
+              <rect x="6" y={y - 9} width="13" height="18" rx="5" fill="#F2E9D0" stroke="#B9AE92" stroke-width="1.5" />
+              <rect x="61" y={y - 9} width="13" height="18" rx="5" fill="#F2E9D0" stroke="#B9AE92" stroke-width="1.5" />
+            </g>
+          ))}
+          <linearGradient id={`skate-luz-${i}`} x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#fff" stop-opacity=".22" />
+            <stop offset=".45" stop-color="#fff" stop-opacity="0" />
+            <stop offset="1" stop-color="#000" stop-opacity=".18" />
+          </linearGradient>
+        </svg>
+      </span>
+    ))}
+  </div>
+)}

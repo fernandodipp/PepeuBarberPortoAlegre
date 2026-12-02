@@ -1,0 +1,49 @@
+---
+// Equipe em "espelhos de barbearia": moldura em arco (latão escovado), foto dentro do vidro
+// e um reflexo diagonal que acompanha o cursor (--luz-x/--luz-y, mesma luz do resto do site).
+// O espelho inclina levemente (data-inclina); nada de texto em cima da foto.
+import { Image } from "astro:assets";
+import type { Secao, Barbeiro } from "../conteudo/site";
+import TituloSecao from "../componentes/TituloSecao.astro";
+import Parede from "../componentes/Parede.astro";
+
+interface Props { secao: Secao<Barbeiro> }
+const { secao } = Astro.props;
+---
+{secao.itens.length > 0 && (
+  <section id={secao.id} aria-labelledby={`${secao.id}-titulo`} class="ambiente ambiente-4 px-6 py-16 md:py-28" data-revela>
+    <div class="mx-auto max-w-5xl relative">
+      <TituloSecao titulo={secao.titulo} sobretitulo={secao.sobretitulo} intro={secao.intro} idTitulo={`${secao.id}-titulo`} centralizado />
+      {/* Parede da casa: skates e camisa (alusão ao ambiente real). Celular: faixa pequena; desktop: nas laterais */}
+      <div class="parede">
+        <Parede lado="camisa" />
+        <Parede lado="skates" />
+      </div>
+      <ul class="mt-12 md:mt-16 grid gap-14 sm:grid-cols-2 sm:gap-10 md:gap-16 max-w-3xl mx-auto profundo">
+        {secao.itens.map((b, i) => (
+          <li data-onda class:list={["flex flex-col items-center text-center gap-5", i % 2 === 1 && "sm:mt-16"]}>
+            <figure data-inclina class="espelho">
+              <span class="espelho-vidro">
+                <Image
+                  src={b.foto.src}
+                  alt={b.foto.alt}
+                  widths={[320, 520, 720]}
+                  sizes="(min-width: 640px) 340px, 80vw"
+                  class="espelho-foto"
+                  loading="lazy"
+                />
+                <span class="espelho-reflexo" aria-hidden="true"></span>
+              </span>
+            </figure>
+            <div class="flex flex-col items-center gap-1.5">
+              <span class="sobretitulo">{b.papel}</span>
+              <h3 class="apelido">{b.apelido}</h3>
+              {b.nome && <p class="text-[15px] font-semibold text-text">{b.nome}</p>}
+              <p class="text-text-muted text-[15px] max-w-[34ch] mt-1">{b.texto}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+)}
