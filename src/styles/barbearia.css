@@ -414,8 +414,8 @@
   .cadeira { width: 100%; max-width: 250px; justify-self: center; color: var(--color-cobre); overflow: visible; }
   .cadeira * { transform-box: view-box; }
   .cadeira-couro { fill: rgb(217 154 108 / 0.14); }
-  .cadeira-encosto { transform-origin: 66px 138px; transition: rotate 1.8s var(--mola-suave) 0.3s; }
-  .cadeira-assento { transform-origin: 110px 170px; transition: rotate 1.8s var(--mola-suave) 0.3s; }
+  .cadeira-encosto { transform-origin: 70px 150px; transition: rotate 1.8s var(--mola-suave) 0.3s; }
+  .cadeira-assento { transform-origin: 110px 176px; transition: rotate 1.8s var(--mola-suave) 0.3s; }
   .cadeira.acesa .cadeira-encosto { rotate: -16deg; }
   .cadeira.acesa .cadeira-assento { rotate: 3deg; }
 

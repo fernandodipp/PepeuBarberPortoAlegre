@@ -18,20 +18,29 @@ const { cta } = Astro.props;
       </div>
     </div>
     <svg class="cadeira hidden md:block" data-cadeira viewBox="0 0 220 240" aria-hidden="true" focusable="false">
+      {/* Cadeira de barbeiro de perfil (virada para a direita), peças conectadas:
+          base redonda + coluna hidráulica com pedal; assento, braço e apoio de pé; encosto capitonê com apoio de cabeça.
+          O encosto reclina no pivô (70,150) e o assento acompanha um pouco. */}
       <g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-        <ellipse cx="110" cy="226" rx="58" ry="8" class="cadeira-sombra" />
-        <path d="M110 218 V186 M78 222 H142" />
-        <path d="M96 186 H124 V176 H96 Z" />
+        <ellipse cx="110" cy="224" rx="62" ry="7" class="cadeira-sombra" />
+        <ellipse cx="110" cy="216" rx="46" ry="6" class="cadeira-couro" />
+        <path d="M103 210 V182 M117 210 V182" />
+        <rect x="94" y="174" width="32" height="9" rx="3" />
+        <path d="M117 204 L142 210 H150" />
         <g class="cadeira-assento">
-          <path d="M58 150 Q58 136 72 136 H150 Q164 136 164 150 V160 Q164 170 154 170 H68 Q58 170 58 160 Z" class="cadeira-couro" />
-          <path d="M150 140 L178 128 Q186 126 186 134 V140" />
-          <path d="M70 170 L64 196 Q62 204 70 204 H92" />
+          <path d="M100 174 L94 168 M120 174 L126 168" />
+          <rect x="62" y="148" width="98" height="21" rx="9" class="cadeira-couro" />
+          <path d="M74 158 H148" stroke-opacity=".4" />
+          <rect x="64" y="124" width="86" height="9" rx="4.5" class="cadeira-couro" />
+          <path d="M140 133 V148" />
+          <path d="M152 166 L174 198" />
+          <path d="M166 200 H194" stroke-width="5" />
           <g class="cadeira-encosto">
-            <path d="M66 138 L54 64 Q52 50 66 48 H96 Q110 48 108 62 L100 138" class="cadeira-couro" />
-            <path d="M62 44 Q62 26 82 26 Q100 26 100 44" />
-            <path d="M66 70 H98 M68 92 H100 M70 114 H101" stroke-opacity=".45" />
+            <path d="M62 150 L53 72 Q52 60 64 59 H84 Q95 59 94 71 L88 150" class="cadeira-couro" />
+            <path d="M58 86 H93 M60 106 H91 M62 126 H90" stroke-opacity=".45" />
+            <path d="M74 59 V47" />
+            <rect x="56" y="30" width="38" height="17" rx="8.5" class="cadeira-couro" />
           </g>
-          <path d="M44 132 H76 M146 132 H176" />
         </g>
       </g>
     </svg>
