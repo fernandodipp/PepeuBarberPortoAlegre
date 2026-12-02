@@ -678,3 +678,6 @@
 
 /* Painel do menu: fundo quase sólido para leitura */
 @layer components { .menu-painel { background-color: rgb(255 252 242 / 0.96); } }
+
+/* Hero: a seta do link "Ver serviços e preços" aponta para baixo, então desce no hover */
+@layer components { .heroi .link-seta:hover > span[aria-hidden] { translate: 0 3px; } }

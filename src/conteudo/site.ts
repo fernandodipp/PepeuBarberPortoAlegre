@@ -79,6 +79,7 @@ export interface Hero {
   subtitulo: string;
   cta: string;
   cta2: { texto: string; href: string };
+  whatsapp: { texto: string; mensagem: string }; // 2º botão da hero
   notaCta: string;
 }
 
@@ -222,6 +223,7 @@ export const SITE: ConteudoSite = {
       "Sua imagem com autenticidade e estilo, na Rua Umbu, 715. Cabelo e barba com hora marcada, num clima leve de resenha.",
     cta: "Agendar no Booksy",
     cta2: { texto: "Ver serviços e preços", href: "#servicos" },
+    whatsapp: { texto: "Chamar no WhatsApp", mensagem: "Olá! Vim pelo site da Pepeu Barber." },
     notaCta: "5,0 no Booksy (195 avaliações) · 4,9 no Google (56)",
   },
 

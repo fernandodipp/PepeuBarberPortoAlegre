@@ -9,6 +9,8 @@ import BotaoAgendar from "../componentes/BotaoAgendar.astro";
 import Logo from "../componentes/Logo.astro";
 import Ferramenta from "../componentes/Ferramenta.astro";
 import Estrelas from "../componentes/Estrelas.astro";
+import Icone from "../componentes/Icone.astro";
+import { linkWhatsApp } from "../lib/whatsapp";
 
 interface Props { hero: Hero; id?: string }
 const { hero, id = "inicio" } = Astro.props;
@@ -40,10 +42,25 @@ const { hero, id = "inicio" } = Astro.props;
           <span data-heroi="botao" class="flex">
             <BotaoAgendar texto={hero.cta} class="w-full sm:w-auto" />
           </span>
-          <span data-heroi="botao" class="flex">
-            <a href={hero.cta2.href} class="botao botao-contorno vidro w-full sm:w-auto">{hero.cta2.texto}</a>
-          </span>
+          {/* 2º botão: conversa no WhatsApp (pedido do Fernando, 2026-12-02) */}
+          {SITE.prestador.whatsapp && (
+            <span data-heroi="botao" class="flex">
+              <a
+                href={linkWhatsApp(SITE.prestador.whatsapp, hero.whatsapp.mensagem)}
+                target="_blank"
+                rel="noopener"
+                class="botao botao-contorno vidro w-full sm:w-auto gap-2.5"
+              >
+                <Icone nome="whatsapp" tamanho={20} />
+                {hero.whatsapp.texto}<span class="sr-only"> (abre em nova aba)</span>
+              </a>
+            </span>
+          )}
         </div>
+        {/* Serviços e preços virou link de texto, abaixo dos botões */}
+        <a data-heroi="botao" href={hero.cta2.href} class="entra entra-2 link-seta -mt-2">
+          {hero.cta2.texto}<span aria-hidden="true">↓</span>
+        </a>
         <p data-heroi="nota" class="entra entra-2 inline-flex items-center gap-2.5 text-[14px] text-text-muted">
           <Estrelas tamanho={16} />
           <span>{hero.notaCta}</span>

@@ -32,7 +32,7 @@ const corDa = (p: (typeof pecas)[number]) =>
     {/* Fundo claro: as peças vêm por <use> do /marca.svg (o mesmo arquivo do menu, já em cache),
         o que tira ~48 KB de paths do HTML. Fundo escuro: paths inline com as cores de fundo escuro. */}
     {fundo === "claro"
-      ? pecas.map((_, i) => <use class={`peca peca-${i}`} href={caminho(`/marca.svg#peca-${i}`)} />)
-      : pecas.map((p, i) => <path class={`peca peca-${i}`} d={p.d} fill={corDa(p)} />)}
+      ? pecas.map((_, i) => <use class={`peca peca-${i}`} href={caminho(`/marca.svg#peca-${i}`)} fill-rule="evenodd" />)
+      : pecas.map((p, i) => <path class={`peca peca-${i}`} d={p.d} fill={corDa(p)} fill-rule="evenodd" />)}
   </svg>
 </span>
